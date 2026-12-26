@@ -4,7 +4,7 @@ My personal site. Plain HTML, CSS and a little JavaScript, no build step.
 
 Live at https://louisdibiasi.is-a.dev.
 
-It shows my public pull requests. A daily workflow refreshes the saved list, and the page picks up newer ones from GitHub when it loads.
+It shows my public pull requests. A workflow refreshes the saved list every 15 minutes, and the page picks up newer ones from GitHub when it loads.
 
 To run it locally:
 

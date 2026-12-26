@@ -1,6 +1,9 @@
 const AUTHOR = 'louisdibiasi';
 const CACHE = 'prs';
-const MAX_AGE = 10 * 60 * 1000;
+const MAX_AGE = 60 * 1000;
+const RECHECK = 2 * 60 * 1000;
+const HOST = 'louisdibiasi.is-a.dev';
+const COUNTER = 'https://abacus.jasoncameron.dev';
 const GRAPH_DAYS = 60;
 const ZONE = 'America/New_York';
 
@@ -127,8 +130,11 @@ async function update() {
       if (p.state === 'closed') byUrl.delete(p.url);
       else byUrl.set(p.url, p);
     }
-    prs = [...byUrl.values()];
-    fetched = new Date(at).toISOString().slice(0, 10);
+    const next = [...byUrl.values()];
+    const today = new Date(at).toISOString().slice(0, 10);
+    if (today === fetched && JSON.stringify(next) === JSON.stringify(prs)) return;
+    prs = next;
+    fetched = today;
     $('#graph').classList.remove('grow');
     render();
   } catch (error) {
@@ -141,6 +147,21 @@ function startClock() {
   tick();
   setInterval(tick, 15000);
   $('.clock').hidden = false;
+}
+
+async function showViews() {
+  if (location.hostname !== HOST) return;
+  const action = sessionStorage.getItem('counted') ? 'get' : 'hit';
+  try {
+    const res = await fetch(`${COUNTER}/${action}/${HOST}/views`, { signal: AbortSignal.timeout(6000) });
+    if (!res.ok) throw new Error(`counter ${res.status}`);
+    const { value } = await res.json();
+    sessionStorage.setItem('counted', '1');
+    $('#views').textContent = Number(value).toLocaleString('en-US');
+    $('.views').hidden = false;
+  } catch (error) {
+    console.warn('View count unavailable:', error.message);
+  }
 }
 
 function startCursor() {
@@ -186,4 +207,8 @@ document.querySelectorAll('.live').forEach((el) => { el.hidden = false; });
 render();
 startClock();
 startCursor();
+showViews();
 update();
+const recheck = () => { if (document.visibilityState === 'visible') update(); };
+setInterval(recheck, RECHECK);
+document.addEventListener('visibilitychange', recheck);

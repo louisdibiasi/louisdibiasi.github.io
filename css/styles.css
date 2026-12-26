@@ -29,7 +29,8 @@ h2 small{font:15px Geist,sans-serif;color:var(--dim)}
 .intro{font-style:italic;font-size:17px;max-width:52ch;margin:14px 0 22px}
 .intro strong{color:var(--text);font-weight:600}
 .clock{margin-top:20px}
-.clock b{color:var(--text)}
+.clock b,.views b{color:var(--text)}
+.views{margin-top:4px}
 .ic{width:17px;height:17px;flex:none}
 
 .socials{display:flex;flex-wrap:wrap;gap:10px}
