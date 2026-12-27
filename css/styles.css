@@ -24,6 +24,7 @@ main,.extra{min-width:0;display:flex;flex-direction:column;gap:60px}
 .me{display:block;width:76px;height:76px;margin-bottom:24px}
 h1{font-weight:400;font-size:25px;line-height:1.4}
 h1 b{color:var(--text);font-weight:700}
+h1 b:first-of-type{text-decoration:underline;text-decoration-color:#a371f7;text-decoration-thickness:2px;text-underline-offset:5px}
 h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:400 23px Pixel,monospace;color:var(--text);margin-bottom:12px}
 h2 small{font:15px Geist,sans-serif;color:var(--dim)}
 .intro{font-style:italic;font-size:17px;max-width:52ch;margin:14px 0 22px}
