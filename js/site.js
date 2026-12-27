@@ -3,6 +3,7 @@ const CACHE = 'prs';
 const MAX_AGE = 60 * 1000;
 const RECHECK = 2 * 60 * 1000;
 const HOST = 'louisdibiasi.is-a.dev';
+const VIEWS_BEFORE = 15;
 const COUNTER = 'https://abacus.jasoncameron.dev';
 const GRAPH_DAYS = 60;
 const ZONE = 'America/New_York';
@@ -157,7 +158,7 @@ async function showViews() {
     if (!res.ok) throw new Error(`counter ${res.status}`);
     const { value } = await res.json();
     sessionStorage.setItem('counted', '1');
-    $('#views').textContent = Number(value).toLocaleString('en-US');
+    $('#views').textContent = (Number(value) + VIEWS_BEFORE).toLocaleString('en-US');
     $('.views').hidden = false;
   } catch (error) {
     console.warn('View count unavailable:', error.message);

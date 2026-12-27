@@ -76,7 +76,16 @@ h2 small{font:15px Geist,sans-serif;color:var(--dim)}
 .bar s{border-radius:2px;background:var(--merged)}
 .bar s.open{background:var(--open)}
 
-a.row:hover b,a.social:hover span,a.repo:hover b,.chips button:hover,.more:hover,a.plain:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+a.row b,a.repo b,a.social span,.chips button,.more,a.plain{text-decoration:underline 1px transparent;text-underline-offset:4px;transition:text-decoration-color .15s,color .15s}
+a.row:hover b,a.social:hover span,a.repo:hover b,.chips button:hover,.more:hover,a.plain:hover{text-decoration-color:var(--text)}
+a.row .t,a.row > .ic,.repo img{transition:color .15s,transform .15s}
+a.row:hover .t{color:var(--text)}
+a.row:hover > .ic,a.repo:hover img{color:var(--text);transform:scale(1.12)}
+a.social span{text-decoration-color:color-mix(in srgb,var(--text) 30%,transparent)}
+.wall{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.b88{display:flex;align-items:center;gap:5px;width:88px;height:31px;padding:0 4px;background:var(--c);color:#fff;border:1px solid;border-color:#ffffff59 #00000080 #00000080 #ffffff59;font:11px/1 Pixel,Geist,sans-serif;white-space:nowrap;overflow:hidden;transition:transform .2s ease-out}
+.b88:hover{transform:translateY(-2px)}
+.b88 svg{width:15px;height:15px;flex:none;fill:currentColor}
 
 .cursor{position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:0}
 .cursor::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;background:var(--text);box-shadow:0 0 0 1px var(--bg)}
