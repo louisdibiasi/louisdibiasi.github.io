@@ -209,6 +209,29 @@ render();
 startClock();
 startCursor();
 showViews();
+
+function startGlide() {
+  if (!matchMedia('(hover: hover)').matches) return;
+  const pill = document.createElement('div');
+  pill.className = 'glide';
+  pill.setAttribute('aria-hidden', 'true');
+  document.body.append(pill);
+  document.addEventListener('pointerover', (event) => {
+    const item = event.target.closest('a.row, a.repo');
+    if (!item) {
+      pill.classList.remove('on');
+      return;
+    }
+    const box = item.getBoundingClientRect();
+    pill.style.width = `${box.width}px`;
+    pill.style.height = `${box.height}px`;
+    pill.style.transform = `translate(${box.left + scrollX}px, ${box.top + scrollY}px)`;
+    pill.classList.add('on');
+  });
+  document.documentElement.addEventListener('pointerleave', () => pill.classList.remove('on'));
+}
+
+startGlide();
 update();
 const recheck = () => { if (document.visibilityState === 'visible') update(); };
 setInterval(recheck, RECHECK);
